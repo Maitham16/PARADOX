@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PARADOX · Harbor clock</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><h1><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M37 16A16 16 0 1 1 29 7M21 5l8 2-3 8M21 11v11l9 5"/></svg>PARADOX</h1>
+<div class="row"><label>Storm <input id="seed" type="number" value="17" min="1" max="99999"></label><button id="apply">Load</button><button id="next">Next storm</button></div>
+<div class="row"><button id="audit">Check rewind</button><button id="csv">Export CSV</button><button id="help">Guide</button></div></header>
+<main>
+<section class="bar"><div><small id="over"></small><h2 id="hour"></h2></div>
+<div class="row"><button id="river">River</button><button id="switch">Power station</button><button id="bridge">Bridge</button></div>
+<div class="row"><label>Compare with <select id="ref"></select></label><button id="solo">Solo</button></div></section>
+<article><canvas id="bay" aria-label="Drag to turn the town. Scroll to zoom."></canvas>
+<div id="panes"><div id="left"><div class="strip"><b id="leftname"></b><span id="leftpower"></span><span id="leftgate"></span></div>
+<div class="stats"><div>Beacon<b id="leftwater"></b></div><div>Harbor<b id="leftother"></b></div><div>Wet now<b id="leftwet"></b></div><div>Outage h<b id="leftout"></b></div><div>House h<b id="leftsum"></b></div></div></div><div id="right"><div class="strip"><b id="rightname"></b><span id="rightpower"></span><span id="rightgate"></span></div>
+<div class="stats"><div>Beacon<b id="rightwater"></b></div><div>Harbor<b id="rightother"></b></div><div>Wet now<b id="rightwet"></b></div><div>Outage h<b id="rightout"></b></div><div>House h<b id="rightsum"></b></div></div></div></div>
+</article>
+<section class="deck">
+<div class="row" id="clock"><button id="zero" aria-label="Start">00</button><button id="prev" aria-label="Previous hour">−1</button><button id="rev">Rewind</button><button id="play" class="dark">Play</button><button id="step" aria-label="Next hour">+1</button><button id="end">96</button><button id="speed">1×</button></div>
+<div class="track"><canvas id="graph" aria-label="Beacon water level by hour in both timelines"></canvas><input id="time" type="range" min="0" max="96" step="1" value="0" aria-label="Hour"></div>
+<div class="build"><button id="fork" class="hot">Flip gate for 1 hour</button><span id="event"></span></div>
+</section>
+<section class="bottom"><div class="row"><label>Timeline <select id="branch"></select></label><button id="parent">Parent</button></div><div id="status" role="status"></div><button id="review">Compare all</button></section>
+</main>
+<dialog id="modal"><form method="dialog"><button id="close">Close</button></form>
+<small>PARADOX &nbsp; / &nbsp; Storm archive</small><h2 id="subject"></h2>
+<div id="report"></div>
+<div id="guide">
+<p>Each storm lasts 96 hours. Drag to orbit and scroll to zoom. Press Space to pause or play and the arrow keys to step. The slider picks the state at the end of that hour. The graph shows Beacon water across the whole storm. The dashed line marks 44.</p>
+<p>Choose an hour from 1 to 96 and flip the gate. That changes the incoming split for just that hour. It creates a new timeline, keeps every other gate choice and replays the storm from the change. Compare with any saved branch from this storm. Load or Next storm starts a fresh archive.</p>
+<p>Beacon receives 62% rounded up, or 28% rounded down when the gate is flipped. Harbor receives the rest. Each pump removes up to 7 units, or 2 during outages. Ending an hour at 44 or more in Beacon trips the station. Five consecutive hours below 44 restore power for the next hour.</p>
+<p>Red marks a flooded house. One house under water for one hour is one house hour. Outage hours count the ends of hours without power. The display compresses water above 66 units. This is a fictional clock experiment with simplified water and electricity rules.</p>
+</div></dialog>
+<script src="assets/three.min.js"></script><script src="time.js"></script><script src="harbor.js"></script><script src="studio.js"></script>
+</body></html>
